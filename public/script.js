@@ -4,6 +4,25 @@ const resultCard = document.getElementById("result-card");
 const resultLabel = document.getElementById("result-label");
 const resultProbability = document.getElementById("result-probability");
 
+// Keep one explanation panel open at a time.
+const guideButtons = document.querySelectorAll(".guide-toggle");
+guideButtons.forEach((guideButton) => {
+  guideButton.addEventListener("click", () => {
+    const selectedItem = guideButton.closest(".guide-item");
+    const shouldOpen = !selectedItem.classList.contains("open");
+
+    document.querySelectorAll(".guide-item").forEach((item) => {
+      const button = item.querySelector(".guide-toggle");
+      const panel = document.getElementById(button.getAttribute("aria-controls"));
+      const isOpen = item === selectedItem && shouldOpen;
+
+      item.classList.toggle("open", isOpen);
+      button.setAttribute("aria-expanded", String(isOpen));
+      panel.setAttribute("aria-hidden", String(!isOpen));
+    });
+  });
+});
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   button.disabled = true;

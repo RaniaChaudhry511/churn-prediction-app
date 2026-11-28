@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f6fb">
   <title>Credit Card Churn Prediction</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💳</text></svg>">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -22,8 +23,52 @@
           <p>All fields are required.</p>
         </div>
       </div>
+      <nav class="section-guides" aria-label="Form section guides">
+        <div class="guide-item">
+          <button class="guide-toggle" type="button" aria-expanded="false" aria-controls="guide-customer">
+            <span>Customer Info</span><span class="guide-arrow" aria-hidden="true"></span>
+          </button>
+          <div class="guide-panel" id="guide-customer" aria-hidden="true">
+            <div class="guide-panel-inner">
+              <p>Basic details about the customer. Dependent_count is the number of people who depend on the customer, such as children. Income_Category is a yearly income range.</p>
+            </div>
+          </div>
+        </div>
+        <div class="guide-item">
+          <button class="guide-toggle" type="button" aria-expanded="false" aria-controls="guide-account">
+            <span>Card and Account</span><span class="guide-arrow" aria-hidden="true"></span>
+          </button>
+          <div class="guide-panel" id="guide-account" aria-hidden="true">
+            <div class="guide-panel-inner">
+              <p>Details of the card and the relationship with the bank. Card_Category is the card type (Blue is basic; Silver, Gold and Platinum have more benefits). Months_on_book is how many months the customer has been with the bank. Total_Relationship_Count is how many products the customer holds with the bank, from 1 to 6. Credit_Limit is the maximum amount the customer can spend on the card.</p>
+            </div>
+          </div>
+        </div>
+        <div class="guide-item">
+          <button class="guide-toggle" type="button" aria-expanded="false" aria-controls="guide-activity">
+            <span>Activity and Spending</span><span class="guide-arrow" aria-hidden="true"></span>
+          </button>
+          <div class="guide-panel" id="guide-activity" aria-hidden="true">
+            <div class="guide-panel-inner">
+              <p>How the customer uses the card. Months_Inactive_12_mon is how many of the last 12 months the customer was inactive. Contacts_Count_12_mon is how many times the bank contacted the customer in the last 12 months. Total_Revolving_Bal is the unpaid balance carried forward. Avg_Open_To_Buy is the average amount still available to spend. Avg_Utilization_Ratio is the share of the credit limit used, from 0 to 1 (0.25 means 25 percent). Total_Trans_Amt is the total amount spent in the last 12 months. Total_Trans_Ct is the number of transactions in the last 12 months.</p>
+            </div>
+          </div>
+        </div>
+        <div class="guide-item">
+          <button class="guide-toggle" type="button" aria-expanded="false" aria-controls="guide-trends">
+            <span>Q4 vs Q1 Trends</span><span class="guide-arrow" aria-hidden="true"></span>
+          </button>
+          <div class="guide-panel" id="guide-trends" aria-hidden="true">
+            <div class="guide-panel-inner">
+              <p>The year is split into quarters. Q1 is the first 3 months and Q4 is the last 3 months. Total_Amt_Chng_Q4_Q1 compares spending amount between Q4 and Q1; a value below 1 means spending dropped. Total_Ct_Chng_Q4_Q1 compares the number of transactions; a value below 1 means activity dropped. Declining values can be a warning sign of churn.</p>
+            </div>
+          </div>
+        </div>
+      </nav>
       <form id="prediction-form">
-        <div class="form-grid">
+        <section class="form-section" aria-labelledby="customer-info-heading">
+          <h3 class="form-section-heading" id="customer-info-heading">Customer Info</h3>
+          <div class="form-grid">
           <label>Customer age
             <input name="Customer_Age" type="number" min="18" max="120" step="1" value="45" required>
           </label>
@@ -53,6 +98,11 @@
               <option>$60K - $80K</option><option>$80K - $120K</option><option>$120K +</option>
             </select>
           </label>
+          </div>
+        </section>
+        <section class="form-section" aria-labelledby="card-account-heading">
+          <h3 class="form-section-heading" id="card-account-heading">Card and Account</h3>
+          <div class="form-grid">
           <label>Card category
             <select name="Card_Category" required>
               <option>Blue</option><option>Silver</option><option>Gold</option><option>Platinum</option>
@@ -64,14 +114,19 @@
           <label>Total relationship count
             <input name="Total_Relationship_Count" type="number" min="0" step="1" value="4" required>
           </label>
+          <label>Credit limit
+            <input name="Credit_Limit" type="number" min="0" step="any" value="8000" required>
+          </label>
+          </div>
+        </section>
+        <section class="form-section" aria-labelledby="activity-spending-heading">
+          <h3 class="form-section-heading" id="activity-spending-heading">Activity and Spending</h3>
+          <div class="form-grid">
           <label>Months inactive (last 12 months)
             <input name="Months_Inactive_12_mon" type="number" min="0" step="1" value="2" required>
           </label>
           <label>Contacts (last 12 months)
             <input name="Contacts_Count_12_mon" type="number" min="0" step="1" value="2" required>
-          </label>
-          <label>Credit limit
-            <input name="Credit_Limit" type="number" min="0" step="any" value="8000" required>
           </label>
           <label>Total revolving balance
             <input name="Total_Revolving_Bal" type="number" min="0" step="any" value="1200" required>
@@ -79,8 +134,8 @@
           <label>Average open to buy
             <input name="Avg_Open_To_Buy" type="number" min="0" step="any" value="6800" required>
           </label>
-          <label>Amount change (Q4 / Q1)
-            <input name="Total_Amt_Chng_Q4_Q1" type="number" step="any" value="0.7" required>
+          <label>Average utilization ratio
+            <input name="Avg_Utilization_Ratio" type="number" min="0" step="any" value="0.15" required>
           </label>
           <label>Total transaction amount
             <input name="Total_Trans_Amt" type="number" min="0" step="any" value="4000" required>
@@ -88,13 +143,19 @@
           <label>Total transaction count
             <input name="Total_Trans_Ct" type="number" min="0" step="1" value="60" required>
           </label>
+          </div>
+        </section>
+        <section class="form-section" aria-labelledby="trends-heading">
+          <h3 class="form-section-heading" id="trends-heading">Q4 vs Q1 Trends</h3>
+          <div class="form-grid">
+          <label>Amount change (Q4 / Q1)
+            <input name="Total_Amt_Chng_Q4_Q1" type="number" step="any" value="0.7" required>
+          </label>
           <label>Transaction count change (Q4 / Q1)
             <input name="Total_Ct_Chng_Q4_Q1" type="number" step="any" value="0.7" required>
           </label>
-          <label>Average utilization ratio
-            <input name="Avg_Utilization_Ratio" type="number" min="0" step="any" value="0.15" required>
-          </label>
-        </div>
+          </div>
+        </section>
         <button id="submit-button" type="submit">Predict Churn</button>
       </form>
     </section>

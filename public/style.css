@@ -55,6 +55,88 @@ h1 {
 .panel-heading h2, .result-card h2 { margin: 0; font-size: 1.2rem; }
 .panel-heading p { margin: 6px 0 0; font-size: 0.92rem; }
 
+.section-guides {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.guide-item {
+  align-self: start;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e3e8f1;
+  border-radius: 11px;
+  background: #f8faff;
+}
+
+.guide-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 11px 12px;
+  border-radius: 0;
+  background: transparent;
+  color: #344054;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.guide-toggle:hover:not(:disabled),
+.guide-item.open .guide-toggle {
+  transform: none;
+  background: #eaf0ff;
+  color: #27499b;
+}
+
+.guide-arrow {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 220ms ease;
+}
+
+.guide-item.open .guide-arrow { transform: rotate(225deg); }
+
+.guide-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms ease;
+}
+
+.guide-item.open .guide-panel { grid-template-rows: 1fr; }
+
+.guide-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 12px;
+  color: #526078;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  transition: padding 260ms ease;
+}
+
+.guide-item.open .guide-panel-inner { padding: 0 12px 13px; }
+.guide-panel-inner p { margin: 0; }
+
+.form-section { margin-top: 26px; }
+.form-section-heading {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e9edf4;
+  color: #263757;
+  font-size: 1rem;
+}
+
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -128,4 +210,13 @@ button:disabled { cursor: wait; opacity: 0.72; }
   .page-shell { width: min(100% - 24px, 960px); padding-top: 36px; }
   .form-grid { grid-template-columns: 1fr; gap: 15px; }
   .panel { border-radius: 14px; }
+  .section-guides { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .guide-toggle { min-height: 46px; padding: 10px; font-size: 0.78rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
