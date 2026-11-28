@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fb">
+  <title>Credit Card Churn Prediction</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <p class="eyebrow">CUSTOMER INSIGHTS</p>
+      <h1>Credit Card Churn Prediction</h1>
+      <p class="intro">Enter a customer’s account details to estimate their likelihood of leaving.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="form-title">
+      <div class="panel-heading">
+        <div>
+          <h2 id="form-title">Customer details</h2>
+          <p>All fields are required.</p>
+        </div>
+      </div>
+      <form id="prediction-form">
+        <div class="form-grid">
+          <label>Customer age
+            <input name="Customer_Age" type="number" min="18" max="120" step="1" value="45" required>
+          </label>
+          <label>Gender
+            <select name="Gender" required>
+              <option value="F">Female</option><option value="M">Male</option>
+            </select>
+          </label>
+          <label>Dependents
+            <input name="Dependent_count" type="number" min="0" step="1" value="3" required>
+          </label>
+          <label>Education level
+            <select name="Education_Level" required>
+              <option>College</option><option>Doctorate</option><option>Graduate</option>
+              <option>High School</option><option>Post-Graduate</option>
+              <option>Uneducated</option><option>Unknown</option>
+            </select>
+          </label>
+          <label>Marital status
+            <select name="Marital_Status" required>
+              <option>Married</option><option>Single</option><option>Divorced</option><option>Unknown</option>
+            </select>
+          </label>
+          <label>Income category
+            <select name="Income_Category" required>
+              <option>Less than $40K</option><option>$40K - $60K</option>
+              <option>$60K - $80K</option><option>$80K - $120K</option><option>$120K +</option>
+            </select>
+          </label>
+          <label>Card category
+            <select name="Card_Category" required>
+              <option>Blue</option><option>Silver</option><option>Gold</option><option>Platinum</option>
+            </select>
+          </label>
+          <label>Months on book
+            <input name="Months_on_book" type="number" min="0" step="1" value="36" required>
+          </label>
+          <label>Total relationship count
+            <input name="Total_Relationship_Count" type="number" min="0" step="1" value="4" required>
+          </label>
+          <label>Months inactive (last 12 months)
+            <input name="Months_Inactive_12_mon" type="number" min="0" step="1" value="2" required>
+          </label>
+          <label>Contacts (last 12 months)
+            <input name="Contacts_Count_12_mon" type="number" min="0" step="1" value="2" required>
+          </label>
+          <label>Credit limit
+            <input name="Credit_Limit" type="number" min="0" step="any" value="8000" required>
+          </label>
+          <label>Total revolving balance
+            <input name="Total_Revolving_Bal" type="number" min="0" step="any" value="1200" required>
+          </label>
+          <label>Average open to buy
+            <input name="Avg_Open_To_Buy" type="number" min="0" step="any" value="6800" required>
+          </label>
+          <label>Amount change (Q4 / Q1)
+            <input name="Total_Amt_Chng_Q4_Q1" type="number" step="any" value="0.7" required>
+          </label>
+          <label>Total transaction amount
+            <input name="Total_Trans_Amt" type="number" min="0" step="any" value="4000" required>
+          </label>
+          <label>Total transaction count
+            <input name="Total_Trans_Ct" type="number" min="0" step="1" value="60" required>
+          </label>
+          <label>Transaction count change (Q4 / Q1)
+            <input name="Total_Ct_Chng_Q4_Q1" type="number" step="any" value="0.7" required>
+          </label>
+          <label>Average utilization ratio
+            <input name="Avg_Utilization_Ratio" type="number" min="0" step="any" value="0.15" required>
+          </label>
+        </div>
+        <button id="submit-button" type="submit">Predict Churn</button>
+      </form>
+    </section>
+
+    <section id="result-card" class="result-card" aria-live="polite" hidden>
+      <div class="result-indicator" aria-hidden="true"></div>
+      <div>
+        <p class="result-caption">PREDICTION</p>
+        <h2 id="result-label"></h2>
+        <p id="result-probability"></p>
+      </div>
+    </section>
+  </main>
+  <script src="/script.js" defer></script>
+</body>
+</html>
